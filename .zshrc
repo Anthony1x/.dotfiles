@@ -94,6 +94,21 @@ spawn() {
     fi
 }
 
+# Delete local branches whose upstream is gone and whose tip is still on some
+# remote branch (merged anywhere, nothing lost). Dry run unless called with -f.
+git-prune-merged() {
+    git fetch --prune --quiet || return
+    git for-each-ref --format='%(refname:short) %(upstream:track)' refs/heads |
+    while read -r b track; do
+        [[ $track == '[gone]' ]] || continue
+        if [[ -n $(git for-each-ref --contains "refs/heads/$b" refs/remotes) ]]; then
+            if [[ $1 == -f ]]; then git branch -D "$b"; else echo "would delete: $b"; fi
+        else
+            echo "keep (commits not on any remote): $b"
+        fi
+    done
+}
+
 export MANPAGER="sh -c 'col -bx | bat -l man -p'"
 
 export PATH="$PATH:$HOME/.spicetify"

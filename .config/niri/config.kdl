@@ -28,7 +28,7 @@ layout {
         // fixed 1000
     }
 
-    default-column-width { proportion 0.5; }
+    default-column-width { proportion 0.45; }
 
     gaps 3
 

@@ -1,5 +1,5 @@
 window-rule {
-    geometry-corner-radius 8
+    geometry-corner-radius 14
     clip-to-geometry true
 }
 
@@ -15,7 +15,7 @@ layer-rule {
 }
 
 layer-rule {
-    match namespace="rofi"
+    // match namespace="rofi"
     match namespace="dunst"
 
     shadow {

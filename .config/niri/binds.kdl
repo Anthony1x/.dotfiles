@@ -122,8 +122,8 @@ binds {
     // Move the focused window between the floating and the tiling layout.
     Mod+Alt+F repeat=false { toggle-window-floating; }
 
-    Mod+Minus { set-column-width "-10%"; }
-    Mod+Plus { set-column-width "+10%"; }
+    Mod+Minus { set-column-width "-5%"; }
+    Mod+Plus { set-column-width "+5%"; }
     Mod+Ctrl+Minus { set-column-width "-1"; }
     Mod+Ctrl+Plus { set-column-width "+1"; }
 
