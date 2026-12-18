@@ -6,7 +6,7 @@ layout {
     }
 
     border {
-        active-color "#f5c2e7"
+        active-color "#89b4fa"
         inactive-gradient from="#585b70" to="#6c7086" angle=45
     }
 }

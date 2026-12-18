@@ -20,7 +20,7 @@ layer-rule {
 
     shadow {
         on
-        color "#ea76cb50"
+        color "#1e66f550"
     }
 
     opacity 0.90

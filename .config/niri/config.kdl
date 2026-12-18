@@ -93,7 +93,7 @@ gestures {
 //
 //     highlight {
 //         corner-radius 8
-//         active-color "#ea76cb"
+//         active-color "#1e66f5"
 //         urgent-color "#d20f39"
 //     }
 // }

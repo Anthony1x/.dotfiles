@@ -3,11 +3,11 @@
 # GTK 3/4 theme, icons and the color-scheme preference. xdg-desktop-portal-gnome
 # relays color-scheme to kitty, Firefox, Chromium, VS Code and libadwaita apps.
 case "$1" in
-    dark) flavor=mocha icons=Tela-pink-dark scheme=prefer-dark prefer_dark=1 ;;
-    light) flavor=latte icons=Tela-pink-light scheme=prefer-light prefer_dark=0 ;;
+    dark) flavor=mocha icons=Tela-blue-dark scheme=prefer-dark prefer_dark=1 ;;
+    light) flavor=latte icons=Tela-blue-light scheme=prefer-light prefer_dark=0 ;;
     *) exit 0 ;; # "null" when darkman starts without a location
 esac
-theme="catppuccin-$flavor-pink-standard+default"
+theme="catppuccin-$flavor-blue-standard+default"
 
 # Theme and icons first, so apps reacting to color-scheme already see them.
 gsettings set org.gnome.desktop.interface gtk-theme "$theme"
