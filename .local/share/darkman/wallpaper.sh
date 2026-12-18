@@ -4,8 +4,8 @@
 # "backdrop" behind the workspaces in the overview, so it gets the blurred image.
 # swaylock reads the blurred one through a symlink, keeping its config static.
 case "$1" in
-    dark) image=Physcic-Mindwarp-2 ;;
-    light) image=wallhaven-gwdvxq ;;
+    dark) image=benjamin-voros-phIFdC6lA4E-unsplash ;;
+    light) image=Yosemite-Valley ;;
     *) exit 0 ;; # "null" when darkman starts without a location
 esac
 dir=~/Pictures/Wallpapers
