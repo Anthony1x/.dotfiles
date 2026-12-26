@@ -24,7 +24,8 @@ if is_wayland:
         # picks portals/qtile-portals.conf (screen sharing via xdg-desktop-portal-wlr)
         "XDG_CURRENT_DESKTOP": "qtile",
         "TERMINAL": "/sbin/kitty",
-        "EDITOR": "/sbin/neovide",
+        "EDITOR": os.path.expanduser("~/.local/bin/nvim-kitty"),
+        "VISUAL": os.path.expanduser("~/.local/bin/nvim-kitty"),
         "XCURSOR_THEME": cursor_theme,
         "XCURSOR_SIZE": str(cursor_size),
         # Toolkits: prefer Wayland, fall back to X11 (XWayland)
