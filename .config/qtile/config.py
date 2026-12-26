@@ -51,6 +51,25 @@ if is_wayland:
             "NVD_BACKEND": "direct",
         })
 
+# Upstream bug workaround: while dragging a floating window across fake screens, the
+# pointer can briefly enter the window underneath it (on the neighbouring screen). The
+# enter handlers then call focus_screen(..., warp=False) unguarded, which changes
+# current_screen, so `lazy.window` resolves to the hovered window and the drag is hijacked.
+# Ignore those pointer-driven screen switches while a drag is active. (tweak_float's own
+# screen switch uses warp=True and is unaffected.)
+from libqtile.core.manager import Qtile
+
+if not getattr(Qtile.focus_screen, "_drag_guarded", False):  # config.py re-runs on reload
+    _orig_focus_screen = Qtile.focus_screen
+
+    def _focus_screen_drag_guard(self, n, warp=True):
+        if self._drag is not None and not warp:
+            return None
+        return _orig_focus_screen(self, n, warp)
+
+    _focus_screen_drag_guard._drag_guarded = True
+    Qtile.focus_screen = _focus_screen_drag_guard
+
 # Aggregate keybindings
 keys.extend(group_keys)
 keys.extend(screen_keys)
