@@ -70,6 +70,27 @@ if not getattr(Qtile.focus_screen, "_drag_guarded", False):  # config.py re-runs
     _focus_screen_drag_guard._drag_guarded = True
     Qtile.focus_screen = _focus_screen_drag_guard
 
+# Upstream bug workaround #2 (X11): a dragged floating window disappears behind the windows
+# of the neighbouring fake screen. Qtile only ever restacks a window relative to windows of
+# its *own* group (Window.change_layer), and moving it to another screen's group never
+# restacks it, so windows of that other group can sit above it in the X stack. Raise the
+# window to the top once at the start of each drag.
+if not is_wayland:
+    from libqtile.backend.x11.window import Window as _X11Window
+
+    if not getattr(_X11Window.tweak_float, "_drag_raise", False):
+        _orig_tweak_float = _X11Window.tweak_float
+
+        def _tweak_float_raise_on_drag(self, *args, **kwargs):
+            _orig_tweak_float(self, *args, **kwargs)
+            drag = self.qtile._drag
+            if drag is not None and getattr(self.qtile, "_drag_raised", None) is not drag:
+                self.qtile._drag_raised = drag  # `_drag` is a fresh tuple for every drag
+                self.bring_to_front()
+
+        _tweak_float_raise_on_drag._drag_raise = True
+        _X11Window.tweak_float = _tweak_float_raise_on_drag
+
 # Aggregate keybindings
 keys.extend(group_keys)
 keys.extend(screen_keys)
